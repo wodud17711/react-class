@@ -42,9 +42,10 @@ props
 function App() {
 
   let post = '서면 맛집'
-  let [글제목, 글제목변경] = useState(['남성 코트 추천', '여성 코트 추천', '여성 바지 추천'])
+  let [글제목, 글제목변경] = useState(['남성 코트 추천', '여성 코트 추천', '여성 바지 추천']);
   let [따봉, 따봉변경] = useState([0,0,0]);
   let [title, setTitle] = useState(0);
+  let [입력값, 입력값변경] = useState('');
 
 
   let [modal, setModal] = useState(false);
@@ -102,20 +103,36 @@ function App() {
                 <h4 onClick={()=>{
                   setModal(true);
                   setTitle(i);
-                  // console.log(i);
-                  // console.log(a);
-                }}>{글제목[i]} <span onClick={()=>{
+                }}>{글제목[i]} 
+                <span onClick={(e)=>{
+                  e.stopPropagation();
                   let copy = [...따봉];
                   copy[i] = copy[i] + 1;
                   따봉변경(copy)
                 }}>
                   ✌</span>{따봉[i]}</h4>
                 <p>1월 20일</p>
+                <button onClick={()=>{
+                  let copy = [...글제목];
+                  copy.splice(i, 1);
+                  글제목변경(copy);
+                }}>삭제</button>
                 </div>
           )
         })
       }
 
+      <input onChange={(e)=>{입력값변경(e.target.value); console.log(입력값)}}/>
+      <button onClick={()=>{
+        let copy1 = [...글제목];
+        let copy2 = [...따봉];
+        copy1.unshift(입력값);
+        글제목변경(copy1);
+        copy2.unshift(0);
+        따봉변경(copy2);
+        // 글제목변경([입력값, ...글제목]);
+        // 따봉변경([0, ...따봉]);
+      }}>작성</button>
 
       {
         // 조건식 ? 참일 때 실행 될 코드 : 거짓일 때 실행될 코드 
